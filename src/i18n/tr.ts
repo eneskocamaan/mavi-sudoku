@@ -1,0 +1,26 @@
+export const tr = {
+  title: 'Mavi Sudoku',
+  easy: 'Kolay', medium: 'Orta', hard: 'Zor', level: 'Zorluk',
+  levelDesc: {
+    easy: 'Rahat bir başlangıç',
+    medium: 'Biraz düşündürür',
+    hard: 'Hatalar sona kadar gizli',
+  } as Record<string, string>,
+  newGame: 'Yeni oyun', continue: 'Devam et', stats: 'İstatistik', help: 'Nasıl oynanır',
+  close: 'Kapat', erase: 'Sil', notes: 'Not', on: 'Açık', off: 'Kapalı',
+  someWrong: 'Tahta doldu ama birkaç rakam yanlış. Kırmızılara tekrar bak.',
+  mistakes: 'Hata', time: 'Süre', paused: 'Duraklatıldı', resume: 'Devam et',
+  theme: 'Görünüm', light: 'Okyanus', dark: 'Gece',
+  played: 'Oynanan', won: 'Kazanılan', winRate: 'Başarı', streak: 'Seri', bestStreak: 'En iyi seri',
+  bestTimes: 'En iyi süreler',
+  winTitle: 'Tamamlandı', winText: 'Bulmacayı çözdün.', newRecord: 'Yeni rekor',
+  confirmTitle: 'Yeni oyun başlasın mı?',
+  confirmNew: 'Devam eden oyunun silinecek.',
+  yes: 'Başlat', no: 'Vazgeç', home: 'Ana menü', again: 'Yeni oyun',
+  rules: [
+    '<b>Her satırda</b>, <b>her sütunda</b> ve <b>her 3×3 kutuda</b> 1’den 9’a kadar her rakam yalnızca bir kez bulunur.',
+    'Bir hücreye dokun, sonra alttan rakamı seç. <b>Kolay</b> ve <b>Orta</b>da yanlış rakam hemen kırmızı olur. <b>Zor</b>da yanlışlar ancak tahta dolunca gösterilir.',
+    '<b>Not</b> açıkken bastığın rakamlar hücreye küçük aday olarak yazılır. Emin olmadığın yerler için kullan.',
+    'Bir rakamın dokuzu da yerleşince tuşu soluklaşır. Satır, sütun ya da kutu tamamlanınca parlar.',
+  ],
+};
