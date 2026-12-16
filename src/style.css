@@ -25,15 +25,23 @@
 /* ---------- Temel ---------- */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; }
-html { background: var(--bg1); }
+/* Taşan alanlar (iPhone alt çizgi bölgesi, kaydırma) gradyanın alt rengini göstersin, siyah değil */
+html { background: var(--bg2); }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   color: var(--text); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
   -webkit-user-select: none; user-select: none; touch-action: manipulation; overscroll-behavior: none;
+  background: transparent;
+  min-height: 100%;
+}
+/* Arka plan: tüm ekranı (güvenli alanlar dahil) kaplayan sabit katman. iOS 'background-attachment: fixed' desteklemez. */
+body::before {
+  content: ""; position: fixed; z-index: -1;
+  top: calc(-1 * env(safe-area-inset-top)); bottom: calc(-1 * env(safe-area-inset-bottom) - 80px); left: 0; right: 0;
   background:
     radial-gradient(120% 60% at 50% -10%, var(--glow), transparent 60%),
-    linear-gradient(170deg, var(--bg1) 0%, var(--bg2) 100%) fixed;
-  min-height: 100%;
+    linear-gradient(170deg, var(--bg1) 0%, var(--bg2) 100%);
+  pointer-events: none;
 }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -43,7 +51,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
 }
 
-#app { height: 100svh; display: flex; justify-content: center; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+#app { height: 100svh; height: 100dvh; display: flex; justify-content: center; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
 
 /* ---------- Oyun ekranı ---------- */
 .game { width: 100%; max-width: 460px; height: 100%; display: flex; flex-direction: column; padding: 4px 8px 12px; animation: fade .35s ease; }
@@ -60,7 +68,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .meta small { color: var(--muted); font-size: .78rem; margin-right: 4px; }
 
 /* Tahta: 9 ayrı kutu, aralarında boşluk */
-.board-wrap { position: relative; width: min(100%, calc(100svh - 252px)); min-width: 270px; align-self: center; }
+.board-wrap { position: relative; width: min(100%, calc(100svh - 290px)); min-width: 270px; align-self: center; }
 .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; aspect-ratio: 1; border-radius: 18px;
   background: var(--board); box-shadow: var(--shadow); }
 .board.hide .cell > * { visibility: hidden; }
@@ -95,23 +103,23 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Kontroller: [Sil] [3x3 rakamlar] [Not] */
 .spacer { flex: 1; min-height: 14px; }
-.controls { display: grid; grid-template-columns: 54px 1fr 54px; gap: 8px; width: min(100%, 330px); align-self: center; }
-.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.num { height: clamp(42px, 6.2svh, 54px); border-radius: 14px; display: grid; place-items: center;
-  font-size: clamp(1.3rem, 3.5svh, 1.65rem); font-weight: 600; color: var(--accent2);
+.controls { display: grid; grid-template-columns: 62px 1fr 62px; gap: 9px; width: min(100%, 390px); align-self: center; }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.num { height: clamp(50px, 7.4svh, 64px); border-radius: 16px; display: grid; place-items: center;
+  font-size: clamp(1.65rem, 4.4svh, 2.1rem); font-weight: 600; color: var(--accent2);
   transition: transform .08s, opacity .25s, background .15s, color .15s; }
 [data-theme="light"] .num { color: var(--accent); }
 .num:active { transform: scale(.93); }
 .num.match { background: linear-gradient(180deg, var(--accent2), var(--accent)); color: var(--on-accent); border-color: transparent; }
 .num.done { opacity: .25; }
-.pad.notes .num { font-size: clamp(.95rem, 2.5svh, 1.15rem); color: var(--muted); }
+.pad.notes .num { font-size: clamp(1.1rem, 2.9svh, 1.35rem); color: var(--muted); }
 .pad.notes .num.match { color: var(--on-accent); }
 
 .side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 17px;
   font-size: .74rem; font-weight: 600; color: var(--muted); transition: transform .08s, background .2s, color .2s; }
 .side:active { transform: scale(.95); }
 .side .i { color: var(--text); }
-.side .i { width: 21px; height: 21px; }
+.side .i { width: 23px; height: 23px; }
 .side small { font-size: .58rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
 .side.on { background: linear-gradient(180deg, var(--accent2), var(--accent)); color: var(--on-accent); border-color: transparent; }
 .side.on .i { color: var(--on-accent); }
