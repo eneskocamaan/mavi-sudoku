@@ -24,7 +24,9 @@
 
 /* ---------- Temel ---------- */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; }
+/* Sayfa ekrana sabit: kaydırma ve iOS esnemesi yok */
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; inset: 0; }
 /* Taşan alanlar (iPhone alt çizgi bölgesi, kaydırma) gradyanın alt rengini göstersin, siyah değil */
 html { background: var(--bg2); }
 body {
@@ -51,10 +53,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
 }
 
-#app { height: 100svh; height: 100dvh; display: flex; justify-content: center; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+#app { height: 100%; display: flex; justify-content: center; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
 
 /* ---------- Oyun ekranı ---------- */
-.game { width: 100%; max-width: 460px; height: 100%; display: flex; flex-direction: column; padding: 4px 8px 12px; animation: fade .35s ease; }
+.game { width: 100%; max-width: 460px; height: 100%; min-height: 0; display: flex; flex-direction: column; padding: 4px 8px 12px; animation: fade .35s ease; }
 .bar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 52px; margin-bottom: 6px; padding: 0 4px; }
 .bar .title { text-align: center; line-height: 1.15; }
 .bar .title b { display: block; font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; }
@@ -68,7 +70,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .meta small { color: var(--muted); font-size: .78rem; margin-right: 4px; }
 
 /* Tahta: 9 ayrı kutu, aralarında boşluk */
-.board-wrap { position: relative; width: min(100%, calc(100svh - 290px)); min-width: 270px; align-self: center; }
+.board-wrap { position: relative; flex: 1 1 auto; min-height: 0; container-type: size; display: grid; place-items: start center; margin-bottom: 12px; }
+.board-wrap .board { width: min(100cqw, 100cqh); }
 .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; aspect-ratio: 1; border-radius: 18px;
   background: var(--board); box-shadow: var(--shadow); }
 .board.hide .cell > * { visibility: hidden; }
@@ -92,7 +95,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .board.enter .cell { animation: cellIn .55s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d); }
 @keyframes cellIn { from { opacity: 0; transform: scale(.55); } }
 
-.toast { position: absolute; left: 50%; top: calc(100% + 10px); transform: translate(-50%, -6px); width: max-content; max-width: 92%;
+.toast { position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 6px); width: max-content; max-width: 92%;
   padding: 10px 16px; border-radius: 14px; font-size: .86rem; font-weight: 600; text-align: center; line-height: 1.35;
   background: var(--surface-solid); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow);
   opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 2; }
@@ -102,7 +105,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .nts .hl { color: var(--accent2); }
 
 /* Kontroller: [Sil] [3x3 rakamlar] [Not] */
-.spacer { flex: 1; min-height: 14px; }
+.controls { flex: none; }
 .controls { display: grid; grid-template-columns: 62px 1fr 62px; gap: 9px; width: min(100%, 390px); align-self: center; }
 .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
 .num { height: clamp(50px, 7.4svh, 64px); border-radius: 16px; display: grid; place-items: center;
@@ -139,7 +142,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sheet .head { display: flex; align-items: center; justify-content: space-between; }
 
 /* ---------- Ana menü ---------- */
-.screen { position: fixed; inset: 0; z-index: 10; display: flex; justify-content: center; overflow-y: auto;
+.screen { position: fixed; inset: 0; z-index: 10; display: flex; justify-content: center; overflow-y: auto; overscroll-behavior: none;
   padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); animation: fade .25s ease;
   background: radial-gradient(120% 60% at 50% -10%, var(--glow), transparent 60%), linear-gradient(170deg, var(--bg1), var(--bg2)); }
 .screen-inner { width: 100%; max-width: 420px; padding: 8px 22px 26px; display: flex; flex-direction: column; gap: 10px; min-height: 100%; }
@@ -219,3 +222,26 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @keyframes fall { to { transform: translateY(110vh) rotate(600deg); } }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Kısa ekranlar (iPhone SE, Safari çubukları açıkken): menü kaydırmadan sığsın */
+@media (max-height: 720px) {
+  .brand { padding: 4vh 0 2vh; gap: 12px; }
+  .mini { width: 82px; height: 82px; border-radius: 22px; gap: 4px; padding: 6px; }
+  .mini span { font-size: .9rem; border-radius: 7px; }
+  .brand h1 { font-size: 1.75rem; }
+  .screen-inner { gap: 8px; padding-bottom: 16px; }
+  .btn.sub { height: 54px; }
+  .label { margin-top: 6px; }
+  .level { padding: 11px 16px; }
+  .levels { gap: 7px; }
+  .menu-row { padding-top: 14px; }
+  .btn.small { height: 46px; }
+}
+@media (max-height: 600px) {
+  .brand { padding: 2vh 0 1vh; }
+  .mini { width: 64px; height: 64px; border-radius: 18px; }
+  .mini span { font-size: .75rem; border-radius: 6px; }
+  .brand h1 { font-size: 1.5rem; }
+  .level { padding: 9px 14px; }
+  .level .txt small { display: none; }
+}

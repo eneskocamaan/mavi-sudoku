@@ -286,7 +286,7 @@ function build() {
   });
   controls.append(eraseBtn, padEl, notesBtn);
 
-  root.append(bar, wrap, el('div', 'spacer'), controls);
+  root.append(bar, wrap, controls);
   app.append(root);
 }
 
@@ -441,6 +441,15 @@ setInterval(() => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { persist(); if (game && !game.won && !screenEl && !sheetEl) showPause(); }
 });
+
+/* ---------- Kaydırma / yakınlaştırma kilidi (iOS) ---------- */
+// Menü veya pencere içeriği ekrana sığmıyorsa yalnızca orada kaydırmaya izin ver.
+document.addEventListener('touchmove', (e) => {
+  const scroller = (e.target as Element).closest?.('.screen, .sheet') as HTMLElement | null;
+  if (!scroller || scroller.scrollHeight <= scroller.clientHeight) e.preventDefault();
+}, { passive: false });
+document.addEventListener('gesturestart', (e) => e.preventDefault());
+document.addEventListener('dblclick', (e) => e.preventDefault());
 
 /* ---------- Başlangıç ---------- */
 loadSaved();

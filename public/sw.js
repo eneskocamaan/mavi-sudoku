@@ -1,5 +1,5 @@
 // Basit offline önbellek: önce ağ, olmazsa önbellek (güncellemeler hemen gelsin diye).
-const CACHE = 'mavi-sudoku-v4';
+const CACHE = 'mavi-sudoku-v5';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html']))); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
